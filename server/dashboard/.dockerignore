@@ -8,5 +8,4 @@ public/mockServiceWorker.js
 src/api/schema.d.ts
 .git/
 skills/
-.claude/
 *.log

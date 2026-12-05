@@ -16,7 +16,7 @@ D="sudo docker"
 
 # 2. The code
 if [ -d NOVA ]; then git -C NOVA pull -q --ff-only; else git clone --depth 1 https://github.com/sweg9/NOVA; fi
-[ -d ai-engine ] || git clone --no-checkout https://github.com/sweg9/ai-engine   # only for the weights on its models-lfs branch
+[ -d ai-engine ] || git clone --no-checkout https://github.com/sweg9/NOVA_AI ai-engine   # only for the weights on its models-lfs branch
 [ -d sdk-c ] || git clone --depth 1 https://github.com/aws/aws-nitro-enclaves-sdk-c sdk-c
 
 # 3. kmstool_enclave_cli and libnsm.so, AWS's own build (opens the data key with the enclave's attestation)

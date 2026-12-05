@@ -1,6 +1,6 @@
 # AI output rules
 
-Applies to every model and check in `ai-engine` and to every caller of it. Model ids and how each one works: https://sweg9.github.io/docs/product/models (M-S1a, M-S1b, M-S2, M-S5).
+Applies to every model and check in `NOVA_AI` and to every caller of it. Model ids and how each one works: https://sweg9.github.io/NOVA_document/product/models (M-S1a, M-S1b, M-S2, M-S5).
 
 All recognition runs in the Nitro Enclave on AWS (decision of 2026-11-20). The proposal sends crops to a cloud VLM; the team replaced it with its own models (decision of 2026-11-17), so the system calls no model API.
 

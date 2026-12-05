@@ -1,4 +1,4 @@
-# The Dashboard image, ghcr.io/sweg9/live-demo: the built app served by nginx. In k3s the ingress
+# The Dashboard image, ghcr.io/sweg9/nova-dashboard: the built app served by nginx. In k3s the ingress
 # sends / here and /api to the server (backend-server deploy/k8s/server/ingress.yaml), so the app
 # and the API share one origin and the session cookie stays SameSite=Strict.
 #

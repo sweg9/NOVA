@@ -1,6 +1,6 @@
 import type { Control, Device, Mapping, Routine, Run } from '../api/client'
 
-// Demo data for the browser mock. Names follow skills/standards/data-model.md exactly (C-02).
+// Demo data for the browser mock. Names follow standards/data-model.md exactly (C-02).
 // No faces, photos or personal data (C-05).
 
 export const controls: Control[] = [

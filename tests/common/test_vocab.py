@@ -39,7 +39,7 @@ def table() -> dict[str, list[str]]:
     return out
 
 
-@pytest.mark.skipif(not DATA_MODEL.exists(), reason="skills submodule not checked out")
+@pytest.mark.skipif(not DATA_MODEL.exists(), reason="standards/data-model.md is missing")
 @pytest.mark.parametrize("row", sorted(ROWS))
 def test_names_match_data_model(row):
     assert [e.value for e in ROWS[row]] == table()[row]

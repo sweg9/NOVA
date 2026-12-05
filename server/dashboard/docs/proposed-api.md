@@ -36,7 +36,7 @@ The dashboard reads `GET /situations`, `/visits` and `/robot` again when the soc
 
 | What | Why | Owner, and what must happen first |
 |---|---|---|
-| Trigger `resident` | A run the resident started from the app (Try again) has no trigger of its own; 0.5.0 keeps the old run's trigger and adds `retry_of` instead | Harness first: `data-model.md` has only `sensor` `time` `routine` (C-02). Maybe not needed now that `retry_of` exists |
+| Trigger `resident` | A run the resident started from the app (Try again) has no trigger of its own; 0.5.0 keeps the old run's trigger and adds `retry_of` instead | Standards first: `data-model.md` has only `sensor` `time` `routine` (C-02). Maybe not needed now that `retry_of` exists |
 | `GET /stats` | History & stats. Today the Dashboard reads `GET /runs?limit=100` and counts in the browser, so the stats cover only the newest 100 runs (the screen says so) and every visit downloads the runs. The hub has every run in SQLite and can count them all | Backend: adopt the `Stats` schema already drafted in `openapi/dashboard-proposed.yaml` (runs, results, wireless and press rates, channels, failure reasons, top devices, mappings by status, verified ratio): the same numbers the screen shows, so only `src/pages/stats.ts` changes. Team view (2026-11-25): keep counting from `/runs` for the demo, add the route when the runs grow |
 | Check a mapping again | Devices screen. `dashboard-proposed.yaml` has `POST /mappings/{id}/recheck` | Backend: adopt it in the spec |
 

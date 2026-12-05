@@ -1,6 +1,6 @@
 # Run log
 
-Every run, including a cancelled one, writes one log entry (FR-12). The entry makes the run traceable from trigger to result, feeds the plain-language explanation for the resident (C-07), and is what the harness reads to measure the system.
+Every run, including a cancelled one, writes one log entry (FR-12). The entry makes the run traceable from trigger to result, feeds the plain-language explanation for the resident (C-07), and is what the evaluation reads to measure the system.
 
 ## Run entry (required fields)
 

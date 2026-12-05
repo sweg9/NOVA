@@ -117,7 +117,7 @@ scripts/demo.sh play 1
 | `training/` | [NOVA_AI](https://github.com/sweg9/NOVA_AI) (`yolo11n-640-synth`를 `main`에 병합) |
 | `server/dashboard/` | [NOVA_frontend](https://github.com/sweg9/NOVA_frontend) (`dashboard/`) |
 | `actuator/simulator/` | [NOVA_frontend](https://github.com/sweg9/NOVA_frontend) (`simulator/`) |
-| `standards/` | [harness](https://github.com/sweg9/harness) |
+| `standards/` | [NOVA_document](https://github.com/sweg9/NOVA_document) 위키의 `wiki/standards/` (2026-12-05까지는 harness 레포) |
 
 원래 저장소 이름은 2026-12-05까지 각각 backend-server, ai-engine, live-demo, sim-demo였습니다.
 

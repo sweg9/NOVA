@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- NOVA: the hero image's lit lamp, a lime glow on the dark card -->
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.62" r="0.5">
+      <stop offset="0" stop-color="#b6e36b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#b6e36b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#1b241e"/>
+  <circle cx="256" cy="300" r="200" fill="url(#glow)"/>
+  <path d="M256 64v104" stroke="#a9b5a6" stroke-width="10"/>
+  <path d="M190 168h132l44 90H146z" fill="#2c3a30"/>
+  <ellipse cx="256" cy="258" rx="58" ry="18" fill="#d9f5a6"/>
+  <path d="M206 268 150 448h212l-56-180z" fill="#b6e36b" opacity="0.18"/>
+</svg>

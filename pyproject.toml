@@ -1,0 +1,101 @@
+[project]
+name = "nova"
+version = "0.1.0"
+description = "NOVA: the hub at home keeps the records, the server on AWS relays, the Nitro Enclave runs the models. FR-01 to FR-12, with ai-engine (training/) for the model steps"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "pydantic>=2.7",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+# Server mode on AWS: the relay. No database, no models.
+server = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "boto3>=1.35",  # store.py: sealed photos in S3
+]
+# Hub mode at home: the database, the scheduler, sign-in, the camera, serial and the WebSocket client.
+hub = [
+    "websockets>=12",
+    "pyserial>=3.5",
+    "opencv-python-headless>=4.9",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "apscheduler>=3.10,<4",
+    "argon2-cffi>=23.1",
+    "cryptography>=43",  # seal.py: AES-256-GCM
+    "boto3>=1.35",  # seal.py: KMS data keys
+    "streamlit>=1.40",
+]
+# Enclave mode: ai-engine (training/) with its YOLO models.
+enclave = [
+    "ai-engine[models]",
+    "cryptography>=43",  # unseal.py: AES-256-GCM
+]
+wireless = [
+    "bleak>=0.22",
+    "broadlink>=0.19",
+    "python-kasa>=0.7",
+    "tinytuya>=1.13",
+]
+
+[project.scripts]
+nova = "common.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "httpx>=0.27",
+    "ruff>=0.6",
+    "import-linter>=2.0",
+    "ai-engine",  # without [models]: the enclave tests use FakeEngine and the not-trained answers
+    "jsonschema>=4.23",
+]
+
+[tool.uv.sources]
+ai-engine = { path = "training", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["common", "hub", "server"]
+exclude = ["server/dashboard", "server/deploy"]  # the Dashboard has its own build; deploy files are not code
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["fr(id): the requirement a test serves, for example fr('FR-07') (C-01)"]
+
+[tool.ruff]
+line-length = 120
+src = [".", "tests"]
+extend-exclude = ["hub/migrations/versions", "training", "actuator", "server/dashboard"]  # Alembic output; training/ has its own style
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+# Import rules of the wiki's Modules page: the hub, the server and the enclave talk only through common.
+[tool.importlinter]
+root_packages = ["common", "hub", "server"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "hub, server and enclave never import each other"
+type = "independence"
+modules = ["hub", "server.api", "server.enclave"]
+
+[[tool.importlinter.contracts]]
+name = "common imports no mode"
+type = "forbidden"
+source_modules = ["common"]
+forbidden_modules = ["hub", "server.api", "server.enclave"]
+ignore_imports = ["common.cli -> hub.**", "common.cli -> server.**"]  # the one entry point starts each mode
+
+[[tool.importlinter.contracts]]
+name = "only the enclave imports ai_engine"
+type = "forbidden"
+source_modules = ["common", "hub", "server.api"]
+forbidden_modules = ["ai_engine"]
+allow_indirect_imports = true

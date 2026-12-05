@@ -1,0 +1,34 @@
+# Starts the Nitro Enclave with the ML Engine and the autonomy policy (wiki: Stack > Deployment on AWS).
+# Needs the Nitro Enclaves Kubernetes device plugin on the node (deploy/README.md). The enclave has no network:
+# the server reaches it over vsock (CID 16, port 5000) and sends it the settings in `init` on every connection
+# (wiki: Hub messages > The enclave link). This pod runs the vsock proxy the enclave uses for KMS.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ml-engine
+  namespace: sweg9
+  labels: {app: ml-engine}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}   # one enclave per instance
+  selector:
+    matchLabels: {app: ml-engine}
+  template:
+    metadata:
+      labels: {app: ml-engine}
+    spec:
+      containers:
+        - name: ml-engine
+          image: ghcr.io/sweg9/ml-engine:latest   # holds ml-engine.eif, built from training/ (ai_engine) and server/enclave/
+          command: [sh, -c]
+          args:
+            - |
+              vsock-proxy 8000 kms.ap-northeast-2.amazonaws.com 443 &
+              nitro-cli run-enclave --eif-path /enclave/ml-engine.eif --cpu-count 2 --memory 8192 --enclave-cid 16
+              exec sleep infinity
+          resources:
+            limits:
+              aws.ec2.nitro/nitro_enclaves: "1"
+              hugepages-2Mi: 8192Mi
+              memory: 256Mi
+              cpu: 250m

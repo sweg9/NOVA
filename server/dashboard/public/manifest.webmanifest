@@ -1,0 +1,16 @@
+{
+  "name": "NOVA",
+  "short_name": "NOVA",
+  "description": "The resident's dashboard for NOVA",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#edf0e8",
+  "theme_color": "#edf0e8",
+  "icons": [
+    { "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}

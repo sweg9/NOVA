@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# The hub's records and local demo files (C-05, C-10)
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+
+# Model weights and training outputs never go in git (they live on ai-engine's models-lfs branch)
+*.pt
+*.onnx
+training/models/
+training/runs/
+
+# Outside the code: training/settings.yaml writes these next to training/ (C-05)
+/dataset/
+/synthetic/
+/lights/
+/film/

@@ -1,0 +1,14 @@
+.venv
+data
+tests
+.git
+**/__pycache__
+.pytest_cache
+.ruff_cache
+actuator
+training/models
+training/runs
+training/data
+server/dashboard
+server/deploy
+**/node_modules

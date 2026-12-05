@@ -74,16 +74,3 @@ scripts/demo.sh play 1
 ```
 
 모든 초기값은 `settings/`에 있고, 비밀 값(`HUB_TOKEN`, `APP_PASSWORD_HASH` 등)은 환경 변수로만 넣습니다.
-
-## 원래 레포
-
-이 워크스페이스는 2026-12-05 기준 각 레포 `main`의 스냅샷입니다. 개발 이력은 원래 레포에 있습니다.
-
-| 폴더 | 원래 레포 |
-|---|---|
-| `common/`, `hub/`, `server/api/`, `server/enclave/`, `server/deploy/`, `actuator/firmware/` | [NOVA_backend](https://github.com/sweg9/NOVA_backend) |
-| `training/` | [NOVA_AI](https://github.com/sweg9/NOVA_AI) |
-| `server/dashboard/`, `actuator/simulator/` | [NOVA_frontend](https://github.com/sweg9/NOVA_frontend) |
-| `standards/` | [NOVA_document](https://github.com/sweg9/NOVA_document) (`wiki/standards/`) |
-
-사진 데이터셋은 비공개 [dataset](https://github.com/sweg9/dataset) 레포에 있습니다.

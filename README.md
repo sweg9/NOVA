@@ -1,4 +1,4 @@
-# NOV Unified Workspace
+# NOVA Unified Workspace
 
 연결되지 않은 스위치를 찾아 누르고 확인하는 스마트홈 프로젝트 NOVA의 모듈을 하나의 코드베이스로 모았습니다.
 코드는 실행되는 위치에 따라 나뉩니다. `actuator/`에는 스위치를 누르는 펌웨어와 시뮬레이터가, `hub/`에는 집 노트북에서 도는 허브가, `server/`에는 AWS의 API · Nitro Enclave · 대시보드가, `training/`에는 오프라인 모델 학습 코드가 들어 있습니다.
